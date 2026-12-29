@@ -1,5 +1,7 @@
 # Wear This
 
+Live site: https://peeyushktech.github.io/Wearthis/
+
 An outfit planner that runs entirely in the browser. Plain HTML, CSS and JavaScript: no server, no accounts, no AI service.
 
 ## Put it online
@@ -18,7 +20,7 @@ Then open http://localhost:8000. Opening index.html directly works too, without 
 
 1. **Weather licence.** The forecast uses Open-Meteo's free service, which is for non-commercial use only. If the site has ads, subscriptions or is a commercial product, get a paid plan at open-meteo.com. Then change the address in `forecast()` in `source/app.js`, and in the security rules in `_headers` and `vercel.json`. Rebuild afterwards. A paid key placed in `source/app.js` is visible to visitors, so route it through a small server function. Keep the Open-Meteo credit in the footer.
 2. **Name.** Nobody has checked whether "Wear This" is free as a trademark or domain.
-3. **Link previews.** In `source/page.html`, change `og.png` to its full address, such as `https://yourdomain.com/og.png`.
+3. **Link previews.** If the site moves to another address, change `og:image` and `og:url` in `source/page.html`, then rebuild.
 4. **Privacy page.** It describes what the code does today. Update it if you add analytics, accounts or ads, and add your contact details.
 
 ## Files
