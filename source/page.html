@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wear This</title>
+<meta name="claude:search" content="Outfit planner for the clothes you already own. Tap or type your wardrobe, set your skin tone and hairstyle, and an animated figure shows what to wear today for the weather and occasion. It plans a week without repeating tops, scores outfits with reasons, suggests accessories and shows what is worth buying. Yellow and white pages, black type. Also known as a digital closet or capsule wardrobe app.">
+<meta name="description" content="Decide what to wear from clothes you already own. Add your wardrobe, see each outfit on a figure like you, and plan the week. No account needed.">
+<meta property="og:title" content="Wear This"><meta property="og:description" content="Decide what to wear from clothes you already own."><meta property="og:image" content="og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd23f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a id="logo" href="#home">Wear This</a><nav id="tabs" aria-label="Main">
+<a href="#today">Today</a><a href="#plan">Week</a><a href="#clothes">Clothes</a><a href="#outfits">Outfits</a><a href="#you">You</a></nav><a class="btn main" id="open" href="#clothes">Add my clothes</a></header>
+<p id="bar" hidden></p>
+<noscript><p style="background:#151515;color:#fff;padding:14px 16px;max-width:none">This preview cannot run the site. Open it in a web browser such as Chrome or Safari.</p></noscript>
+<main id="main">
+
+<div class="view" id="v-home">
+<section class="sun hero"><div class="w two"><div><h1>Know what to wear, from clothes you already own</h1>
+<p class="lead">Add your wardrobe once. Each morning, see one outfit that fits the weather, the occasion and your colouring, drawn on a figure that looks like you.</p>
+<div class="ctl"><a class="btn main" href="#clothes">Add my clothes</a><button id="try">Try an example wardrobe</button></div>
+<p class="small">No account. Your clothes stay on your device.</p></div><div class="arch" id="hfig"></div></div></section>
+<section><div class="w"><h2>From wardrobe to outfit</h2><div class="three">
+<div><div class="pane" id="h1p"></div><h3>Tap what you own</h3><p>Pick from common pieces, type a list, or take a colour from a photo.</p></div>
+<div><div class="pane sunp" id="h2p"></div><h3>Get one outfit for today</h3><p>Set work, evening or everyday. Weather decides whether you need a jacket.</p></div>
+<div><div class="pane" id="h3p"></div><h3>Finish it properly</h3><p>Watch, bag, scarf or belt, matched to your shoes, hair and undertone.</p></div></div></div></section>
+<section class="tint"><div class="w"><h2>It tells you when an outfit doesn't work</h2><p class="lead">Same grey polo, two results. Every score comes with its reasons.</p><div class="vs" id="hvs"></div></div></section>
+<section class="sun"><div class="w"><h2>Five days, no repeated top</h2><p class="lead">Plan the week in one tap. Swap any day, and mark pieces that are in the wash.</p><div class="strip" id="hweek" tabindex="0" role="group" aria-label="Example week"></div></div></section>
+<section><div class="w faq"><h2>Questions</h2><div>
+<details><summary>Do I need to photograph all my clothes?</summary><p>No. Tap the pieces you own from a picture list, or type them in one go. A photo is only used to read an exact colour, and it never leaves your device.</p></details>
+<details><summary>Who decides what looks good?</summary><p>A fixed set of style rules about colour, formality, season and proportion. They are a strong starting point, but they can't see how your clothes fit.</p></details>
+<details><summary>Is it for men or women?</summary><p>Both. It covers shirts, trousers, kurtas, dresses, skirts, blouses and more, with twelve hairstyles including headscarf and turban.</p></details>
+<details><summary>Where is my wardrobe stored?</summary><p>In this browser, on this device. Save a backup file from the You page to move it or keep it safe.</p></details></div></div></section>
+<section class="tint end"><div class="w"><h2>Start with ten pieces</h2><p class="lead">A few tops, two bottoms and a pair of shoes are enough.</p><a class="btn main" href="#clothes">Add my clothes</a></div></section>
+</div>
+
+<div class="view" id="v-today" hidden><section class="sun full"><div class="w two">
+<div class="arch" id="hero"></div><div><h1 id="date"></h1>
+<div class="row" id="tocc" role="group" aria-label="Occasion"></div>
+<div class="row" id="twx" role="group" aria-label="Weather"></div><p class="small" id="wxt"></p>
+<div class="ctl big"><button id="wear" class="main">Wear this</button><button id="next">Another one</button></div>
+<div id="verdict" aria-live="polite"><span id="score"></span><h2 id="call"></h2></div><ul id="why"></ul>
+<ul class="lines" id="worn"></ul>
+<div class="ctl"><button id="tuck" aria-pressed="false">Tuck in the top</button><button id="save">Save</button><button id="share">Share picture</button><button id="ban">Never suggest this</button></div>
+<div id="accw"><h3>Finish it with</h3><ul class="lines" id="acc"></ul></div></div></div></section></div>
+
+<div class="view" id="v-plan" hidden><section><div class="w"><div class="ptop"><h1>Your week</h1><button id="replan" class="main">Plan it again</button></div><p class="lead" id="ptext"></p><div id="week"></div></div></section></div>
+
+<div class="view" id="v-clothes" hidden><section><div class="w"><h1>Your clothes</h1><p class="lead">Tap everything you own that looks close. You can correct the exact colour later.</p>
+<div class="row" id="qcat" role="group" aria-label="Type of clothing"></div><div id="quick"></div>
+<div id="add"><div><h3><label for="list">Or type a list</label></h3><textarea id="list" rows="4" placeholder="Black t-shirt, white linen shirt, blue and black jeans, brown leather jacket, white sneakers"></textarea><div class="ctl"><button id="read" class="main">Add these</button></div></div>
+<div><h3><label for="type">Or add one exact piece</label></h3><select id="type"></select><div id="sw" role="group" aria-label="Colour"></div>
+<div class="ctl"><input type="color" id="own" value="#b3262d" aria-label="Any other colour"><label class="btn" for="photo">Colour from a photo</label><input id="photo" type="file" accept="image/*"><button id="one" class="main">Add piece</button></div>
+<div id="ph" hidden><p class="small">Tap the garment in the photo to pick its colour.</p><canvas id="cv"></canvas></div></div></div>
+<div id="items"></div>
+<div id="gap" class="cols"><div><h2>Worth buying next</h2><ul id="buy" class="lines"></ul></div><div><h2>Not earning their place</h2><ul id="idle"></ul></div></div></div></section>
+<div id="need"><span id="needt"></span><a class="btn main" id="needb" href="#today">See today's outfit</a></div></div>
+
+<div class="view" id="v-outfits" hidden><section class="tint full"><div class="w"><h1 id="count"></h1><div class="row" id="occ" role="group" aria-label="Filter"></div><div class="ctl" id="around" hidden></div><p id="none"></p><div id="grid"></div><button id="more">Show more</button></div></section></div>
+
+<div class="view" id="v-you" hidden><section class="sun full"><div class="w"><h1>You</h1><p class="lead">Your skin tone changes which tops score well. Your hairstyle changes which accessories get suggested.</p>
+<div class="two top"><div id="opts"></div><div><div class="arch" id="yfig"></div><h3>Best colours near your face</h3><div id="best"></div><h3>Better as trousers or jackets</h3><p id="easyp" class="small"></p><div id="easy"></div></div></div></div></section>
+<section><div class="w"><h2>Your data</h2><p class="lead">Everything is saved in this browser only. Clearing browser data deletes it, so keep a backup.</p>
+<div class="ctl"><button id="exp" class="main">Save backup file</button><label class="btn" for="imp">Load backup file</label><input id="imp" type="file" accept=".json,application/json"><button id="copy">Copy as code</button><button id="wipe">Delete everything</button></div>
+<div id="sure" hidden class="ctl"><b>Delete all clothes, plans and history on this device?</b><button id="yes" class="main">Yes, delete</button><button id="no">Keep them</button></div>
+<label for="code" class="small lab">Or paste a code from another device</label><textarea id="code" rows="2"></textarea><div class="ctl"><button id="load">Load code</button></div></div></section></div>
+
+<div class="view" id="v-privacy" hidden><section class="full"><div class="w prose"><h1>Privacy</h1>
+<p>Wear This has no accounts, no analytics and no advertising.</p>
+<h3>What stays on your device</h3><p>Your clothes, appearance settings, saved outfits, plans and history are kept in this browser's storage. Photos you choose are read on the device to find a colour. They are not saved or uploaded.</p>
+<h3>What leaves your device</h3><p>Only if you tap "Use my weather": your location, rounded to about 10 km, goes to Open-Meteo to fetch the forecast. It is also saved in this browser so the forecast can refresh. Turn it off on the Today page.</p>
+<p>The company hosting this site can see standard web request details, such as your IP address.</p>
+<h3>Deleting it</h3><p>Use "Delete everything" on the You page. There is no other copy unless you saved a backup.</p></div></section></div>
+</main>
+<footer><div class="w"><b>Wear This</b><a href="#privacy">Privacy</a><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></div></footer>
+<dialog id="dlg" aria-label="Outfit"><div class="arch" id="dfig"></div><div id="dtxt"></div><div class="ctl"><button id="dwear" class="main">Wear today</button><button id="dsave">Save</button><button id="dx">Close</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+<script src="figure.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>
